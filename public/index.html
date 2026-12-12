@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Internship Board</title>
+  <meta name="description" content="Browse internships and apply online.">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#results">Skip to results</a>
+
+  <header class="site-header">
+    <h1>Internship Board</h1>
+    <p>Find an internship and apply in a minute. Press <kbd>/</kbd> to jump to search.</p>
+  </header>
+
+  <main>
+    <form class="controls" role="search" aria-label="Filter internships" id="filter-form">
+      <div class="field">
+        <label for="search">Search by title, company or skill</label>
+        <input id="search" type="search" placeholder="e.g. React, Python" autocomplete="off" maxlength="100">
+      </div>
+      <div class="field">
+        <label for="domain">Domain</label>
+        <select id="domain"><option value="">All domains</option></select>
+      </div>
+      <div class="field">
+        <label for="mode">Work mode</label>
+        <select id="mode">
+          <option value="">All modes</option>
+          <option value="Remote">Remote</option>
+          <option value="Hybrid">Hybrid</option>
+          <option value="On-site">On-site</option>
+        </select>
+      </div>
+      <button type="reset" class="btn btn-ghost">Clear filters</button>
+    </form>
+
+    <p id="count" class="count" role="status" aria-live="polite"></p>
+
+    <section id="results" class="grid" aria-label="Internship listings" aria-busy="false" tabindex="-1"></section>
+
+    <div id="empty" class="message" hidden>
+      <h2>No internships found</h2>
+      <p>Try a different keyword or clear the filters.</p>
+    </div>
+
+    <div id="error" class="message message-error" role="alert" hidden>
+      <h2>Couldn't load internships</h2>
+      <p id="error-text">Please try again.</p>
+      <button class="btn" id="retry" type="button">Try again</button>
+    </div>
+
+    <nav id="pager" class="pager" aria-label="Pagination" hidden>
+      <button class="btn btn-ghost" id="prev" type="button">Previous</button>
+      <span id="page-info"></span>
+      <button class="btn btn-ghost" id="next" type="button">Next</button>
+    </nav>
+  </main>
+
+  <dialog id="apply-dialog" aria-labelledby="apply-title">
+    <form id="apply-form" novalidate>
+      <h2 id="apply-title">Apply</h2>
+      <p id="apply-sub" class="muted"></p>
+
+      <div id="form-status" class="form-status" role="alert" hidden></div>
+
+      <div class="field">
+        <label for="a-name">Full name</label>
+        <input id="a-name" name="full_name" type="text" autocomplete="name" maxlength="80" required aria-describedby="a-name-err">
+        <p class="field-error" id="a-name-err"></p>
+      </div>
+      <div class="field">
+        <label for="a-email">Email</label>
+        <input id="a-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="a-email-err">
+        <p class="field-error" id="a-email-err"></p>
+      </div>
+      <div class="field">
+        <label for="a-phone">Phone <span class="muted">(optional)</span></label>
+        <input id="a-phone" name="phone" type="tel" autocomplete="tel" maxlength="20" aria-describedby="a-phone-err">
+        <p class="field-error" id="a-phone-err"></p>
+      </div>
+      <div class="field">
+        <label for="a-note">Why are you a good fit?</label>
+        <textarea id="a-note" name="cover_note" rows="5" maxlength="1000" required aria-describedby="a-note-err a-note-hint"></textarea>
+        <p class="hint" id="a-note-hint"><span id="a-note-count">0</span>/1000 characters (minimum 10)</p>
+        <p class="field-error" id="a-note-err"></p>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-ghost" id="apply-cancel">Cancel</button>
+        <button type="submit" class="btn" id="apply-submit">Submit application</button>
+      </div>
+    </form>
+
+    <div id="apply-success" hidden>
+      <h2>Application sent</h2>
+      <p>Thanks! Your application was received.</p>
+      <div class="dialog-actions"><button type="button" class="btn" id="apply-done">Close</button></div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer"><p>Demo project with fictional listings.</p></footer>
+</body>
+</html>
